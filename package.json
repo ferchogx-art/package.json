@@ -1,0 +1,53 @@
+{
+  "name": "pos-58mm",
+  "version": "1.0.0",
+  "description": "Aplicacion POS con cierre de dia, cambios, devoluciones y entregas",
+  "main": "main.js",
+  "author": "ferchogx-art",
+  "license": "UNLICENSED",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win nsis --x64",
+    "dist:portable": "electron-builder --win portable --x64"
+  },
+  "devDependencies": {
+    "electron": "^39.2.7",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "com.ferchogx.pos58",
+    "productName": "POS 58mm",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "posfer1112.html"
+    ],
+    "asar": true,
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": ["x64"]
+        },
+        {
+          "target": "portable",
+          "arch": ["x64"]
+        }
+      ],
+      "signAndEditExecutable": false
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "perMachine": false,
+      "artifactName": "POS-58mm-Setup-${version}.${ext}"
+    },
+    "portable": {
+      "artifactName": "POS-58mm-Portable-${version}.${ext}"
+    }
+  }
+}
